@@ -7,4 +7,6 @@ permissions:
 
 jobs:
   lint:
+    # A style commit on a Dependabot branch changes its head, which stops the auto-merge in tests.yml.
+    if: ${{ github.actor != 'dependabot[bot]' }}
     uses: laravel/.github/.github/workflows/coding-standards.yml@9c15e86fffce728fb6c50ebeae24fd63e98f4d1d # main
